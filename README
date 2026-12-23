@@ -1,0 +1,31 @@
+Library API
+
+Backend-приложение на FastAPI для управления личной библиотекой книг.
+
+Railway: web + worker + PostgreSQL + Redis.
+
+Web (Swagger): https://library-api-production-3aca646f.up.railway.app/docs
+
+Health-check: https://library-api-production-3aca646f.up.railway.app/
+
+Swagger: https://library-api-production-3aca646f.up.railway.app/docs
+
+ссылка открывается только с впн у меня
+
+Стек
+
+- FastAPI + Pydantic v2
+- PostgreSQL + SQLAlchemy (async) + Alembic
+- JWT-аутентификация (OAuth2 Password Flow), RBAC
+- Celery + Redis (фоновая задача уведомления)
+- Docker + Docker Compose
+- GitHub Actions (CI)
+- Деплой: Railway
+
+API: http://localhost:8000/docs
+
+Запуск локально
+
+```bash
+cp .env.example .env
+docker compose up --build
