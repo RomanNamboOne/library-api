@@ -13,6 +13,14 @@ class Settings(BaseSettings):
     access_token_ttl: int = 45
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
+    def model_post_init(self, __context) -> None:
+        if self.database_url.startswith("postgresql://"):
+            object.__setattr__(
+                self,
+                "database_url",
+                self.database_url.replace("postgresql://", "postgresql+asyncpg://", 1),
+            )
+
 
 @lru_cache
 def get_settings() -> Settings:
